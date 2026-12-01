@@ -14,14 +14,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     for e in id_count {
         count_id.insert(e.1, e.0);
     }
-    let top_three = count_id.iter().rev().take(3).map(|x| *x.1);
-    let btm_three = count_id.iter().take(3).map(|x| *x.1);
 
-    println!(
-        "top_three: {}, btm_three: {}",
-        top_three.product::<i32>(),
-        btm_three.product::<i32>()
-    );
+    let top_three: i32 = count_id.iter().rev().take(3).map(|x| *x.1).product();
+    let btm_three: i32 = count_id.iter().take(3).map(|x| *x.1).product();
+    println!("top_three: {}, btm_three: {}", top_three, btm_three);
 
     Ok(())
 }
