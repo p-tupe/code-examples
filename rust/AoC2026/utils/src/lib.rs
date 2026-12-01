@@ -1,6 +1,6 @@
 use std::io::{Read, stdin};
 
-pub fn input_numbers() -> Vec<i32> {
+pub fn input_numbers() -> Vec<u64> {
     let mut input = String::new();
     stdin().read_to_string(&mut input).unwrap();
     input
